@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Gran Revelación 2025</title>
+    <style>
+        :root { --pink: #ffb6c1; --blue: #add8e6; --dark: #333; --white: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f0f2f5; transition: background 0.4s ease; padding: 20px; text-align: center; }
+        .card { background: var(--white); padding: 2rem; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 100%; max-width: 550px; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+        h2, h3 { margin-bottom: 1rem; color: var(--dark); }
+        button { padding: 15px; margin: 8px 0; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-main { background: var(--dark); color: white; width: 100%; }
+        .btn-boy { background: var(--blue); color: #004d66; width: 100%; }
+        .btn-girl { background: var(--pink); color: #660022; width: 100%; }
+
+        /* Estilos de tu lógica de Batalla */
+        #campo-batalla { display: none; justify-content: space-around; align-items: center; margin-top: 20px; background: #f9f9f9; padding: 15px; border-radius: 15px; border: 1px solid #eee; }
+        .img-batalla { width: 90px; height: 90px; object-fit: contain; animation: pop 0.3s ease; }
+        @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+        .ataque-contenedor { display: flex; flex-direction: column; align-items: center; font-weight: bold; color: #555; }
+
+        /* Estilos Juegos Siguientes */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px auto; max-width: 240px; }
+        .cell { aspect-ratio: 1/1; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 2rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .anon-word { font-size: 2.8rem; margin: 20px 0; letter-spacing: 10px; font-weight: bold; min-height: 60px; }
+        .keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 20px; }
+        .key { width: 35px; height: 45px; background: #eee; border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
+        .key.used-wrong { background: #f8d7da; color: #721c24; }
+        .key.used-right { background: #d4edda; color: #155724; }
+        .timer-big { font-size: 6rem; font-weight: 900; margin: 20px 0; }
+        .revelacion-final { font-size: 3.5rem; font-weight: 900; animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        @media (min-width: 768px) {
+            button { width: auto; min-width: 130px; margin: 5px; }
+            .key { width: 42px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PASO 1: REGISTRO -->
+    <div id="step1" class="card">
+        <h2>Bienvenido</h2>
+        <input type="text" id="userName" placeholder="Escribe tu nombre..." style="width:100%; padding:12px; border-radius:10px; border:2px solid #ddd; margin-bottom:10px;">
+        <p id="error1" style="color:red; display:none;">Escribe tu nombre para jugar</p>
+        <button class="btn-main" onclick="goToStep2()">Continuar</button>
+    </div>
+
+    <!-- PASO 2: SELECCIÓN -->
+    <div id="step2" class="card hidden">
+        <h2 id="welcomeText"></h2>
+        <p>¿Qué crees que será el bebé?</p>
+        <button class="btn-boy" onclick="startLevels('Niño')">Team Niño 👦🏾</button>
+        <button class="btn-girl" onclick="startLevels('Niña')">Team Niña 👧🏾</button>
+    </div>
+
+    <!-- NIVEL 1: TU LÓGICA DE BATALLA INTEGRADA -->
+    <div id="level1" class="card hidden">
+        <h3>Nivel 1: Piedra, Papel o Tijera</h3>
+        <p>¡Gánale a la PC para avanzar!</p>
+        <div id="controles-batalla">
+            <button id="btn-piedra">🪨 Piedra</button>
+            <button id="btn-papel">📄 Papel</button>
+            <button id="btn-tijeras">✂️ Tijeras</button>
+        </div>
+
+        <div id="campo-batalla">
+            <div class="ataque-contenedor">
+                <span>TÚ</span>
+                <div id="img-ataque-jugador"></div>
+            </div>
+            <h3 id="msj-batalla">VS</h3>
+            <div class="ataque-contenedor">
+                <span>PC</span>
+                <div id="img-ataque-pc"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NIVEL 2: TIC TAC TOE -->
+    <div id="level2" class="card hidden">
+        <h3>Nivel 2: Tic-Tac-Toe</h3>
+        <p id="tttResult">¡Vénceme!</p>
+        <div class="grid" id="tttGrid"></div>
+    </div>
+
+    <!-- NIVEL 3: AHORCADO -->
+    <div id="level3" class="card hidden">
+        <h3>Nivel 3: El Ahorcado</h3>
+        <p>Pista: Es un mes del año especial...</p>
+        <div class="anon-word" id="wordDisplay">¿?</div>
+        <div class="keyboard" id="qwerty"></div>
+    </div>
+
+    <!-- CUENTA REGRESIVA -->
+    <div id="finalCountdown" class="card hidden">
+        <h2>REVELACIÓN EN...</h2>
+        <div class="timer-big" id="countdownNumber">10</div>
+    </div>
+
+    <!-- PÁGINA FINAL -->
+    <div id="revelacion" class="card hidden">
+        <p>Estamos felices de decirles que...</p>
+        <h1 class="revelacion-final" style="color: #004d66;">¡ES ????! ✨</h1>
+    </div>
+
+    <script>
+        // --- VARIABLES GLOBALES Y TU LÓGICA ---
+        const seccionBatalla = document.getElementById('campo-batalla');
+        const msjBatalla = document.getElementById('msj-batalla');
+        const imgAtaqueJugador = document.getElementById('img-ataque-jugador');
+        const imgAtaquePc = document.getElementById('img-ataque-pc');
+        const btnPiedra = document.getElementById('btn-piedra');
+        const btnPapel = document.getElementById('btn-papel');
+        const btnTijeras = document.getElementById('btn-tijeras');
+
+        let opcionJugador, opcionPc, imgJugador, imgPc;
+        let userData = { nombre: "", team: "", tiempo: 0 };
+        let segundosTotal = 0, crono;
+
+        const imagenes = [
+            { name: "Piedra", url: "img/Piedra.PNG" },
+            { name: "Papel", url: "img/Papel.PNG" },
+            { name: "Tijeras", url: "img/Tijeras.PNG" }
+        ];
+
+        // Navegación Básica
+        function show(h, s) { document.getElementById(h).classList.add('hidden'); document.getElementById(s).classList.remove('hidden'); }
+
+        function goToStep2() {
+            const val = document.getElementById('userName').value.trim();
+            if(!val) return document.getElementById('error1').style.display="block";
+            userData.nombre = val;
+            document.getElementById('welcomeText').innerText = `¡Hola ${val}!`;
+            show('step1', 'step2');
+        }
+
+        function startLevels(t) {
+            userData.team = t;
+            show('step2', 'level1');
+            crono = setInterval(() => segundosTotal++, 1000);
+        }
+
+        // --- NIVEL 1: INTEGRACIÓN DE TU LÓGICA DE BATALLA ---
+        btnPiedra.addEventListener('click', function(){ opcionJugador = "Piedra"; opPc(); });
+        btnPapel.addEventListener('click', function(){ opcionJugador = "Papel"; opPc(); });
+        btnTijeras.addEventListener('click', function(){ opcionJugador = "Tijeras"; opPc(); });
+
+        function opPc(){
+            let aleatorio = Math.floor(Math.random() * 3);
+            if(aleatorio == 0) opcionPc = "Piedra";
+            else if(aleatorio == 1) opcionPc = "Papel";
+            else opcionPc = "Tijeras";
+            batalla();
+        }
+
+        function batalla(){
+            let ganoNivel = false;
+            if(opcionJugador == opcionPc) msjBatalla.innerHTML = "Empate";
+            else if((opcionJugador == "Piedra" && opcionPc == "Tijeras") || 
+                    (opcionJugador == "Papel" && opcionPc == "Piedra") || 
+                    (opcionJugador == "Tijeras" && opcionPc == "Papel")){
+                msjBatalla.innerHTML = "Ganaste!";
+                ganoNivel = true;
+            } else {
+                msjBatalla.innerHTML = "Perdiste :(";
+            }
+            
+            addImagenes();
+
+            if(ganoNivel) {
+                setTimeout(() => { show('level1', 'level2'); initTTT(); }, 1800);
+            }
+        }
+
+        function addImagenes(){
+            for(let i=0; i<imagenes.length; i++){
+                if(opcionJugador == imagenes[i].name){
+                    imgJugador = imagenes[i].url;
+                    imgAtaqueJugador.innerHTML = `<img class="img-batalla" src="${imgJugador}" alt="">`;
+                }
+                if(opcionPc == imagenes[i].name){
+                    imgPc = imagenes[i].url;
+                    imgAtaquePc.innerHTML = `<img class="img-batalla" src="${imgPc}" alt="">`;
+                }
+            }
+            seccionBatalla.style.display = 'flex';
+        }
+
+        // --- NIVEL 2: TIC TAC TOE (IA MORENA) ---
+        let board = Array(9).fill("");
+        function initTTT() {
+            const g = document.getElementById('tttGrid'); g.innerHTML = ""; board.fill("");
+            board.forEach((_, i) => {
+                let d = document.createElement('div'); d.className='cell';
+                d.onclick = () => { if(board[i]=="") { board[i]="X"; d.innerText="X"; if(!checkTTT()) setTimeout(playCPU, 500); } };
+                g.appendChild(d);
+            });
+        }
+        function playCPU() {
+            let empty = board.map((v,i)=>v==""?i:null).filter(v=>v!==null);
+            let move = (Math.random() < 0.3) ? empty[Math.floor(Math.random()*empty.length)] : minimax(board, "O").index;
+            if(move!==undefined) { board[move]="O"; document.querySelectorAll('.cell')[move].innerText="O"; }
+            checkTTT();
+        }
+        function checkTTT() {
+            if(checkWin(board, "X")) { show('level2', 'level3'); initHangman(); return true; }
+            if(checkWin(board, "O") || board.every(c=>c!="")) { alert("¡Intenta ganarme!"); initTTT(); return true; }
+            return false;
+        }
+        function checkWin(b, p) {
+            const w = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return w.some(s => s.every(i => b[i]===p));
+        }
+        function minimax(n, p) {
+            let a = n.map((v,i)=>v==""?i:null).filter(v=>v!=null);
+            if(checkWin(n, "X")) return {score:-10}; if(checkWin(n, "O")) return {score:10}; if(a.length==0) return {score:0};
+            let moves = [];
+            for(let i=0; i<a.length; i++) {
+                let m = {index: a[i]}; n[a[i]] = p;
+                m.score = (p=="O") ? minimax(n, "X").score : minimax(n, "O").score;
+                n[a[i]] = ""; moves.push(m);
+            }
+            let bM; if(p=="O") { let bS = -10000; moves.forEach((m,i)=>{if(m.score>bS){bS=m.score; bM=i;}}); }
+            else { let bS = 10000; moves.forEach((m,i)=>{if(m.score<bS){bS=m.score; bM=i;}}); }
+            return moves[bM];
+        }
+
+        // --- NIVEL 3: AHORCADO (MISTERIO TOTAL) ---
+        const secret = "MAYO"; let userLetters = [];
+        function initHangman() {
+            const kb = document.getElementById('qwerty'); kb.innerHTML = "";
+            "QWERTYUIOPASDFGHJKLZXCVBNM".split("").forEach(k => {
+                let btn = document.createElement('div'); btn.className = 'key'; btn.innerText = k;
+                btn.onclick = () => {
+                    if(btn.classList.contains('used-right') || btn.classList.contains('used-wrong')) return;
+                    if(secret.includes(k)) { btn.classList.add('used-right'); userLetters.push(k); renderWord(); }
+                    else btn.classList.add('used-wrong');
+                    if(secret.split("").every(l => userLetters.includes(l))) setTimeout(startFinal, 600);
+                };
+                kb.appendChild(btn);
+            });
+        }
+        function renderWord() {
+            let d = ""; for(let i=0; i<secret.length; i++) if(userLetters.includes(secret[i])) d += secret[i];
+            document.getElementById('wordDisplay').innerText = d || "¿?";
+        }
+
+        function startFinal() {
+    clearInterval(crono); 
+    show('level3', 'finalCountdown');
+    
+    // OBJETO CON LOS DATOS DEL INVITADO
+    const datosParaEnviar = {
+        Nombre_Invitado: userData.nombre,
+        Team_Elegido: userData.team,
+        Tiempo_en_Segundos: segundosTotal,
+        Fecha_Hora: new Date().toLocaleString()
+    };
+
+    // ENVÍO A GETFORM (Sustituye la URL por la tuya)
+    fetch("https://getform.io/f/akkeynda", {
+        method: "POST",
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(datosParaEnviar)
+    })
+    .then(response => console.log("Correo enviado con éxito"))
+    .catch(error => console.log("Error al enviar:", error));
+
+    // --- TEMPORIZADOR DE REVELACIÓN ---
+    let t = 10;
+    const timerEl = document.getElementById('countdownNumber');
+    const iv = setInterval(() => {
+        t--; 
+        timerEl.innerText = t;
+        // Alternar colores de fondo
+        document.body.style.backgroundColor = (t % 2 === 0) ? "var(--pink)" : "var(--blue)";
+        
+        if(t <= 0) { 
+            clearInterval(iv); 
+            document.body.style.backgroundColor = "#fff"; 
+            show('finalCountdown', 'revelacion'); 
+        }
+    }, 1000);
+}
+    </script>
+</body>
+</html>
+
+
+
+
+
